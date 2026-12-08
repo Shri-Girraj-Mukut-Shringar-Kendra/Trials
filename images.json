@@ -1,64 +1,7 @@
 [
   {
     "category": "Asan",
-    "images": [
-      {
-        "id": "1uWbI1epQGXp5o_5owwKKrQ_RLQdI426H",
-        "designNo": "DN-001",
-        "name": "Asan DN-001",
-        "url": "https://drive.google.com/thumbnail?id=1uWbI1epQGXp5o_5owwKKrQ_RLQdI426H&sz=w800",
-        "date": "2026-10-29T10:17:08.017Z"
-      },
-      {
-        "id": "1aEwmRii4lWeX5fSnptMh0ypQOD80sRoT",
-        "designNo": "DN-002",
-        "name": "Asan DN-002",
-        "url": "https://drive.google.com/thumbnail?id=1aEwmRii4lWeX5fSnptMh0ypQOD80sRoT&sz=w800",
-        "date": "2026-10-29T09:26:15.479Z"
-      },
-      {
-        "id": "1a4R_6fxui54H0FsVClo_DvEHiSgpRgUK",
-        "designNo": "DN-003",
-        "name": "Asan DN-003",
-        "url": "https://drive.google.com/thumbnail?id=1a4R_6fxui54H0FsVClo_DvEHiSgpRgUK&sz=w800",
-        "date": "2026-10-29T09:26:14.725Z"
-      },
-      {
-        "id": "19z6Q5-7Mj4TKIUZmcFHTfpHnKM_0qsZX",
-        "designNo": "DN-004",
-        "name": "Asan DN-004",
-        "url": "https://drive.google.com/thumbnail?id=19z6Q5-7Mj4TKIUZmcFHTfpHnKM_0qsZX&sz=w800",
-        "date": "2026-10-29T09:26:09.088Z"
-      },
-      {
-        "id": "1qWt3-2BCbgHzXmZhFRhMZNVPYKAr5hQX",
-        "designNo": "DN-005",
-        "name": "Asan DN-005",
-        "url": "https://drive.google.com/thumbnail?id=1qWt3-2BCbgHzXmZhFRhMZNVPYKAr5hQX&sz=w800",
-        "date": "2026-10-29T09:26:08.895Z"
-      },
-      {
-        "id": "1lrG0zVrhu39fNouOLooUadsmXaigjQmv",
-        "designNo": "DN-006",
-        "name": "Asan DN-006",
-        "url": "https://drive.google.com/thumbnail?id=1lrG0zVrhu39fNouOLooUadsmXaigjQmv&sz=w800",
-        "date": "2026-10-29T09:26:08.959Z"
-      },
-      {
-        "id": "17D_bkBHWVSp4rxOxQxvXaIQ5iIUgMVCL",
-        "designNo": "DN-007",
-        "name": "Asan DN-007",
-        "url": "https://drive.google.com/thumbnail?id=17D_bkBHWVSp4rxOxQxvXaIQ5iIUgMVCL&sz=w800",
-        "date": "2026-10-29T09:26:09.039Z"
-      },
-      {
-        "id": "1gONPT6WLZ6VrionjOiJUyFqj8ErBvDrU",
-        "designNo": "DN-008",
-        "name": "Asan DN-008",
-        "url": "https://drive.google.com/thumbnail?id=1gONPT6WLZ6VrionjOiJUyFqj8ErBvDrU&sz=w800",
-        "date": "2026-10-29T09:26:09.024Z"
-      }
-    ]
+    "images": []
   },
   {
     "category": "Jama set",
