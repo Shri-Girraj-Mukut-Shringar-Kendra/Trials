@@ -642,23 +642,86 @@
     "category": "CHANDRIKA",
     "images": [
       {
+        "id": "1TMba8QYz4afWNYUv3gUBbR4uxqP93ITv",
+        "designNo": "DN-1187",
+        "name": "CHANDRIKA_1",
+        "url": "https://drive.google.com/thumbnail?id=1TMba8QYz4afWNYUv3gUBbR4uxqP93ITv&sz=w800",
+        "date": "2026-12-11T06:27:33.694Z"
+      },
+      {
+        "id": "1B70sM3ogpO9Cmxr-9gkdnXB0tHcg85J5",
+        "designNo": "DN-1188",
+        "name": "CHANDRIKA_2",
+        "url": "https://drive.google.com/thumbnail?id=1B70sM3ogpO9Cmxr-9gkdnXB0tHcg85J5&sz=w800",
+        "date": "2026-12-11T06:27:33.629Z"
+      },
+      {
+        "id": "1Xq3iUa8IFTxuxBg7WD_o7fahY8wSh30q",
+        "designNo": "DN-1189",
+        "name": "CHANDRIKA_3",
+        "url": "https://drive.google.com/thumbnail?id=1Xq3iUa8IFTxuxBg7WD_o7fahY8wSh30q&sz=w800",
+        "date": "2026-12-11T06:27:33.566Z"
+      },
+      {
+        "id": "13hQ_WD7vPMpA5gD3adcUFFGWi4w2GBvr",
+        "designNo": "DN-1190",
+        "name": "CHANDRIKA_4",
+        "url": "https://drive.google.com/thumbnail?id=13hQ_WD7vPMpA5gD3adcUFFGWi4w2GBvr&sz=w800",
+        "date": "2026-12-11T06:27:33.479Z"
+      },
+      {
+        "id": "15bLfQxWauHCtPaYggRtqSDOpq5rWa1Ji",
+        "designNo": "DN-1191",
+        "name": "CHANDRIKA_5",
+        "url": "https://drive.google.com/thumbnail?id=15bLfQxWauHCtPaYggRtqSDOpq5rWa1Ji&sz=w800",
+        "date": "2026-12-11T06:27:33.403Z"
+      },
+      {
+        "id": "13X9hA8z-SOa7LXvkolv7oGs9dYnoYKip",
+        "designNo": "DN-1192",
+        "name": "CHANDRIKA_6",
+        "url": "https://drive.google.com/thumbnail?id=13X9hA8z-SOa7LXvkolv7oGs9dYnoYKip&sz=w800",
+        "date": "2026-12-11T06:27:33.313Z"
+      },
+      {
+        "id": "1nFGPY1GQA680ABTfSHVYjnlU3NhCS0Ru",
+        "designNo": "DN-1193",
+        "name": "CHANDRIKA_7",
+        "url": "https://drive.google.com/thumbnail?id=1nFGPY1GQA680ABTfSHVYjnlU3NhCS0Ru&sz=w800",
+        "date": "2026-12-11T06:27:33.229Z"
+      },
+      {
+        "id": "1TI-LjXNCof-0f8YJmannao1mnkTAvz7A",
+        "designNo": "DN-1194",
+        "name": "CHANDRIKA_8",
+        "url": "https://drive.google.com/thumbnail?id=1TI-LjXNCof-0f8YJmannao1mnkTAvz7A&sz=w800",
+        "date": "2026-12-11T06:27:33.118Z"
+      },
+      {
+        "id": "17WdomJWmTPE7BWBvcS0k-_hOAirHFe1T",
+        "designNo": "DN-1195",
+        "name": "CHANDRIKA_9",
+        "url": "https://drive.google.com/thumbnail?id=17WdomJWmTPE7BWBvcS0k-_hOAirHFe1T&sz=w800",
+        "date": "2026-12-11T06:27:32.869Z"
+      },
+      {
         "id": "1FhE4E5EHDFwCtLpx8zEgrSnukREFS5vP",
         "designNo": "DN-086",
-        "name": "CHANDRIKA_1",
+        "name": "CHANDRIKA_10",
         "url": "https://drive.google.com/thumbnail?id=1FhE4E5EHDFwCtLpx8zEgrSnukREFS5vP&sz=w800",
         "date": "2026-10-29T10:19:56.083Z"
       },
       {
         "id": "1PxQrgrGINg2pIJ2osN-enfWitlFNOXAo",
         "designNo": "DN-087",
-        "name": "CHANDRIKA_2",
+        "name": "CHANDRIKA_11",
         "url": "https://drive.google.com/thumbnail?id=1PxQrgrGINg2pIJ2osN-enfWitlFNOXAo&sz=w800",
         "date": "2026-10-29T10:20:08.367Z"
       },
       {
         "id": "1zOUlaoYrCcUR6fudJsvpeW4CoBdWUJaQ",
         "designNo": "DN-088",
-        "name": "CHANDRIKA_3",
+        "name": "CHANDRIKA_12",
         "url": "https://drive.google.com/thumbnail?id=1zOUlaoYrCcUR6fudJsvpeW4CoBdWUJaQ&sz=w800",
         "date": "2026-10-29T10:20:21.390Z"
       }
