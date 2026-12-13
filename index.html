@@ -106,6 +106,25 @@
     #search { width: 150px; }
     #grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
   }
+	/* Individual Photo Download Button */
+.download-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: #28a745;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.download-btn:hover {
+    background: #218838;
+    color: #ffffff;
+}
 </style>
 </head>
 <body>
@@ -233,6 +252,13 @@
           <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.05em;margin-bottom:4px;">${img.designNo || ''}</div>
           <div class="card-name">${cleanName(img.name)}</div>
           <div class="card-meta">${fmt(img.date)}</div>
+		  <a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
+   			class="download-btn"
+   			target="_blank"
+   			rel="noopener"
+   			onclick="event.stopPropagation()">
+   			⬇ Download
+			</a>
         </div>
       </div>`).join('');
   }
