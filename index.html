@@ -254,22 +254,33 @@
     grid.innerHTML = images.map((img, i) => `
       <div class="card" style="animation-delay:${Math.min(i*0.05,0.4)}s"
         onclick="openLb('${img.url.replace(/'/g,"\\'")}','${img.name.replace(/'/g,"\\'")}','${img.date}','${img.designNo||''}')">
-        <div style="overflow:hidden">
-          <img class="card-img" src="${img.url}" alt="${cleanName(img.name)}" loading="lazy" onerror="this.src='${noImg}'"/>
-        </div>
-        <div class="card-body">
-          <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.05em;margin-bottom:4px;">${img.designNo || ''}</div>
-          <div class="card-name">${cleanName(img.name)}</div>
-          <div class="card-meta">${fmt(img.date)}</div>
-		  <a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
-   			class="download-btn"
-   			target="_blank"
-   			rel="noopener"
-   			onclick="event.stopPropagation()">
-   			⬇ Download
-			</a>
-        </div>
-      </div>`).join('');
+		<div class="img-wrap">
+  <img class="card-img" src="${img.url}" alt="${cleanName(img.name)}" loading="lazy" onerror="this.src='${noImg}'"/>
+  <a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
+     class="dl-btn"
+     target="_blank"
+     rel="noopener"
+     aria-label="Download ${cleanName(img.name)}"
+     onclick="event.stopPropagation()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+    </svg>
+  </a>
+</div>
+<a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
+   class="download-btn"
+   target="_blank"
+   rel="noopener"
+   onclick="event.stopPropagation()">
+   ⬇ Download
+</a>
+<div class="card-meta">${fmt(img.date)}</div>
+</div>
+<!--
+  		  </div>`).join('');
+-->
+
+    
   }
 
   function openLb(url, name, date, designNo) {
