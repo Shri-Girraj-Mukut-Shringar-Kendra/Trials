@@ -72,6 +72,32 @@
   .card-name { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
   .card-meta { font-size: 12px; color: var(--muted); }
 
+  /* Download icon on image (top right) */
+  .img-wrap { position: relative; overflow: hidden; }
+  .dl-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: transform .2s, background .2s, opacity .2s, color .2s;
+    z-index: 2;
+  }
+  .dl-btn:hover { background: #fff; color: var(--accent); transform: translateY(-2px); }
+
+  /* Desktop: show only when hovering the card */
+  @media (hover: hover) {
+    .dl-btn { opacity: 0; }
+    .card:hover .dl-btn { opacity: 1; }
+  }
+
   #lightbox {
     display: none; position: fixed; inset: 0; background: rgba(10,8,6,0.92);
     z-index: 999; align-items: center; justify-content: center; padding: 24px;
@@ -106,34 +132,6 @@
     #search { width: 150px; }
     #grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
   }
-	
-/* Download icon on image (top right) */
-.img-wrap { position: relative; overflow: hidden; }
-
-.dl-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.92);
-  color: #333;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  transition: transform .2s, background .2s, opacity .2s;
-  z-index: 2;
-}
-.dl-btn:hover { background: #fff; color: var(--accent); transform: translateY(-2px); }
-
-/* Desktop: show only when hovering the card */
-@media (hover: hover) {
-  .dl-btn { opacity: 0; }
-  .card:hover .dl-btn { opacity: 1; }
-}
-
 </style>
 </head>
 <body>
@@ -201,7 +199,7 @@
 
   function setCategory(cat) {
     currentCategory = cat;
-	document.getElementById('search').value = '';  // ← add this line
+    document.getElementById('search').value = '';
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.textContent === cat));
     applyFilters();
   }
@@ -213,23 +211,23 @@
     applyFilters();
   }
 
-  	function applyFilters() {
-	    const q = document.getElementById('search').value.toLowerCase();
-	    let images = [];
-	
-	    if (q) {
-	      // If searching, always look across ALL categories
-	      allData.forEach(cat => images.push(...cat.images));
-	    } else if (currentCategory === 'All') {
-	      allData.forEach(cat => images.push(...cat.images));
-	    } else {
-	      const cat = allData.find(c => c.category === currentCategory);
-	      if (cat) images = [...cat.images];
-	    }
-	
-     images = images.filter(img =>
-     img.name.toLowerCase().includes(q) ||
-     (img.designNo && img.designNo.toLowerCase().includes(q))
+  function applyFilters() {
+    const q = document.getElementById('search').value.toLowerCase();
+    let images = [];
+
+    if (q) {
+      // If searching, always look across ALL categories
+      allData.forEach(cat => images.push(...cat.images));
+    } else if (currentCategory === 'All') {
+      allData.forEach(cat => images.push(...cat.images));
+    } else {
+      const cat = allData.find(c => c.category === currentCategory);
+      if (cat) images = [...cat.images];
+    }
+
+    images = images.filter(img =>
+      img.name.toLowerCase().includes(q) ||
+      (img.designNo && img.designNo.toLowerCase().includes(q))
     );
     images.sort(sortFns[currentSort]);
     renderGrid(images);
@@ -254,33 +252,25 @@
     grid.innerHTML = images.map((img, i) => `
       <div class="card" style="animation-delay:${Math.min(i*0.05,0.4)}s"
         onclick="openLb('${img.url.replace(/'/g,"\\'")}','${img.name.replace(/'/g,"\\'")}','${img.date}','${img.designNo||''}')">
-		<div class="img-wrap">
-  <img class="card-img" src="${img.url}" alt="${cleanName(img.name)}" loading="lazy" onerror="this.src='${noImg}'"/>
-  <a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
-     class="dl-btn"
-     target="_blank"
-     rel="noopener"
-     aria-label="Download ${cleanName(img.name)}"
-     onclick="event.stopPropagation()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-    </svg>
-  </a>
-</div>
-<a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
-   class="download-btn"
-   target="_blank"
-   rel="noopener"
-   onclick="event.stopPropagation()">
-   ⬇ Download
-</a>
-<div class="card-meta">${fmt(img.date)}</div>
-</div>
-<!--
-  		  </div>`).join('');
--->
-
-    
+        <div class="img-wrap">
+          <img class="card-img" src="${img.url}" alt="${cleanName(img.name)}" loading="lazy" onerror="this.src='${noImg}'"/>
+          <a href="${img.downloadUrl || ('https://drive.google.com/uc?export=download&id=' + img.id)}"
+             class="dl-btn"
+             target="_blank"
+             rel="noopener"
+             aria-label="Download ${cleanName(img.name)}"
+             onclick="event.stopPropagation()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+          </a>
+        </div>
+        <div class="card-body">
+          <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.05em;margin-bottom:4px;">${img.designNo || ''}</div>
+          <div class="card-name">${cleanName(img.name)}</div>
+          <div class="card-meta">${fmt(img.date)}</div>
+        </div>
+      </div>`).join('');
   }
 
   function openLb(url, name, date, designNo) {
