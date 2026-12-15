@@ -106,25 +106,34 @@
     #search { width: 150px; }
     #grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
   }
-	/* Individual Photo Download Button */
-.download-btn {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 9px 18px;
-    background: #28a745;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    transition: background 0.2s ease;
+	
+/* Download icon on image (top right) */
+.img-wrap { position: relative; overflow: hidden; }
+
+.dl-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform .2s, background .2s, opacity .2s;
+  z-index: 2;
+}
+.dl-btn:hover { background: #fff; color: var(--accent); transform: translateY(-2px); }
+
+/* Desktop: show only when hovering the card */
+@media (hover: hover) {
+  .dl-btn { opacity: 0; }
+  .card:hover .dl-btn { opacity: 1; }
 }
 
-.download-btn:hover {
-    background: #218838;
-    color: #ffffff;
-}
 </style>
 </head>
 <body>
