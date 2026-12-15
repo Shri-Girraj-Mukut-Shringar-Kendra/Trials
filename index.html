@@ -67,6 +67,17 @@
   @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   .card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.10); }
   .card-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; background: var(--bg); transition: transform 0.4s ease; }
+  .card-image-wrap { position: relative; overflow: hidden; }
+  .download-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 5;
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 50%; background: rgba(255,255,255,0.96);
+    color: #24211d; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.20);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .download-btn:hover { background: var(--accent); color: #fff; transform: scale(1.08); }
+  .download-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .download-btn:disabled { opacity: 0.65; cursor: wait; }
   .card:hover .card-img { transform: scale(1.04); }
   .card-body { padding: 14px 16px 16px; }
   .card-name { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
@@ -226,8 +237,17 @@
     grid.innerHTML = images.map((img, i) => `
       <div class="card" style="animation-delay:${Math.min(i*0.05,0.4)}s"
         onclick="openLb('${img.url.replace(/'/g,"\\'")}','${img.name.replace(/'/g,"\\'")}','${img.date}','${img.designNo||''}')">
-        <div style="overflow:hidden">
+        <div class="card-image-wrap">
           <img class="card-img" src="${img.url}" alt="${cleanName(img.name)}" loading="lazy" onerror="this.src='${noImg}'"/>
+          <button class="download-btn" type="button" title="Download ${img.designNo || 'image'}"
+            aria-label="Download ${img.designNo || 'image'}"
+            onclick="event.stopPropagation(); downloadImage('${encodeURIComponent(img.id || '')}','${encodeURIComponent(img.designNo || '')}','${encodeURIComponent(img.fileName || img.name || 'image')}')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="M7 10l5 5 5-5"/>
+              <path d="M12 15V3"/>
+            </svg>
+          </button>
         </div>
         <div class="card-body">
           <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.05em;margin-bottom:4px;">${img.designNo || ''}</div>
@@ -235,6 +255,54 @@
           <div class="card-meta">${fmt(img.date)}</div>
         </div>
       </div>`).join('');
+  }
+
+  // Download the image using its assigned Design Number as the filename.
+  async function downloadImage(encodedId, encodedDesignNo, encodedFileName) {
+    const fileId = decodeURIComponent(encodedId);
+    const designNo = decodeURIComponent(encodedDesignNo) || 'Catalogue-Image';
+    const originalName = decodeURIComponent(encodedFileName) || 'image';
+    const image = allData.flatMap(cat => cat.images || []).find(item => item.id === fileId);
+
+    if (!image) {
+      alert('Image details could not be found. Please refresh the catalogue and try again.');
+      return;
+    }
+
+    // Keep the original file extension (jpg, png, webp, etc.).
+    const extensionMatch = originalName.match(/\.([a-z0-9]{2,5})$/i);
+    const extension = extensionMatch ? extensionMatch[1].toLowerCase() : 'jpg';
+    const downloadName = designNo + '.' + extension;
+
+    try {
+      // Fetch as a Blob so the browser can save it with the Design Number.
+      const sourceUrl = image.downloadUrl || image.url;
+      const response = await fetch(sourceUrl, { mode: 'cors' });
+      if (!response.ok) throw new Error('Image download request failed.');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = downloadName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    } catch (error) {
+      // Fallback: ask Google Drive to download the original file.
+      // Google Drive may retain its original filename in this fallback.
+      const directUrl = image.downloadUrl ||
+        ('https://drive.google.com/uc?export=download&id=' + encodeURIComponent(fileId));
+      const link = document.createElement('a');
+      link.href = directUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.download = downloadName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      console.warn('Renamed download was blocked by the image host; used Google Drive fallback.', error);
+    }
   }
 
   function openLb(url, name, date, designNo) {
